@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 6 English Quiz | Mr. Mohamed Hussein</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0fdf4 50%, #fff7ed 100%);
+    }
+    .arabic-font {
+      font-family: 'Cairo', sans-serif;
+    }
+    .option-card input:focus-visible + label { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    .option-card label:hover { border-color: #818cf8; }
+    .option-card input:checked + label {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.35);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen py-8 px-4 text-slate-800">
+
+  <div class="max-w-4xl mx-auto space-y-6">
+
+    <!-- Teacher Header Card -->
+    <header class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 p-6 md:p-8 text-white shadow-xl">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+          <div class="relative">
+            <img 
+              id="teacherPhoto"
+              src="mr-mohamed.png" 
+              onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Mohamed+Hussein&background=ffffff&color=4f46e5&size=200&bold=true';"
+              alt="Mr. Mohamed Hussein"
+              class="w-24 h-24 rounded-full object-cover border-4 border-white/80 shadow-lg bg-white"
+            />
+            <span class="absolute bottom-1 right-1 w-4 h-4 bg-emerald-400 border-2 border-white rounded-full"></span>
+          </div>
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold tracking-wider uppercase mb-2">
+              Grade 6 — Interactive Test
+            </span>
+            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">
+              Mr. Mohamed Hussein
+            </h1>
+            <p class="text-indigo-100 text-sm md:text-base mt-1 font-medium">
+              Primary 6 — English Quiz & Instant Mistake Review
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center sm:items-end gap-2 bg-white/15 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/25">
+          <span class="text-xs text-indigo-100 uppercase tracking-wider">Contact & WhatsApp</span>
+          <a href="tel:01225909390" class="text-lg md:text-xl font-bold tracking-wide flex items-center gap-2 hover:text-amber-200 transition">
+            <span>📞</span>
+            <span>01225909390</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Student Optional Name & Total Score Bar -->
+    <div class="bg-white rounded-2xl p-4 shadow-md border border-indigo-100 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3 flex-1 min-w-[220px]">
+        <span class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-lg">🎓</span>
+        <div class="flex-1">
+          <label for="studentNameInput" class="block text-xs text-slate-400 font-semibold uppercase">Student Name (Optional)</label>
+          <input 
+            type="text" 
+            id="studentNameInput" 
+            placeholder="Enter student name..." 
+            class="w-full mt-0.5 px-3 py-1.5 rounded-xl border border-slate-200 focus:border-indigo-500 focus:outline-none text-sm font-semibold text-slate-800"
+          />
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-sm font-bold">
+          Total Score: 26 Points
+        </span>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="bg-white rounded-2xl p-4 shadow-md border border-indigo-100">
+      <div class="flex justify-between text-xs font-semibold text-slate-500 mb-2">
+        <span>Progress</span><span id="progressText">0 / 26 answered</span>
+      </div>
+      <div class="h-3 rounded-full bg-slate-100 overflow-hidden">
+        <div id="progressBar" class="h-full w-0 rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 transition-all duration-300"></div>
+      </div>
+    </div>
+
+    <!-- Quiz Form -->
+    <form id="quizForm" class="space-y-8">
+
+      <!-- QUESTION 1: Read and complete the text with words from the box -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-emerald-500">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-9 h-9 rounded-xl bg-emerald-500 text-white font-extrabold flex items-center justify-center shadow">1</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Read and complete the text with words from the box.
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 md:gap-3 bg-emerald-50 border-2 border-dashed border-emerald-300 rounded-2xl p-4 mb-6">
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">tidy</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">clothes</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">put</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">chores</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-emerald-700 font-bold shadow-sm border border-emerald-200">different</span>
+        </div>
+
+        <div class="space-y-4 text-base md:text-lg leading-relaxed bg-slate-50 p-5 rounded-2xl">
+          <p class="flex flex-wrap items-center gap-2">
+            Yesterday it was raining, so we all stayed at home and cleaned the house. Mom and Dad gave us some
+            <select id="q1_1" name="q1_1" required class="px-3 py-1 rounded-xl border-2 border-emerald-300 bg-white font-bold text-emerald-700 focus:outline-none focus:border-emerald-600">
+              <option value="">(1) Choose...</option>
+              <option value="tidy">tidy</option>
+              <option value="clothes">clothes</option>
+              <option value="put">put</option>
+              <option value="chores">chores</option>
+              <option value="different">different</option>
+            </select>
+            as a challenge. We all had one hour to do our chores. My brother and I had to
+            <select id="q1_2" name="q1_2" required class="px-3 py-1 rounded-xl border-2 border-emerald-300 bg-white font-bold text-emerald-700 focus:outline-none focus:border-emerald-600">
+              <option value="">(2) Choose...</option>
+              <option value="tidy">tidy</option>
+              <option value="clothes">clothes</option>
+              <option value="put">put</option>
+              <option value="chores">chores</option>
+              <option value="different">different</option>
+            </select>
+            up our bedrooms. I had to hang up my
+            <select id="q1_3" name="q1_3" required class="px-3 py-1 rounded-xl border-2 border-emerald-300 bg-white font-bold text-emerald-700 focus:outline-none focus:border-emerald-600">
+              <option value="">(3) Choose...</option>
+              <option value="tidy">tidy</option>
+              <option value="clothes">clothes</option>
+              <option value="put">put</option>
+              <option value="chores">chores</option>
+              <option value="different">different</option>
+            </select>
+            because I sometimes leave them on the chair. My brother had to pick up his books and put them back on the shelf. Dad
+            <select id="q1_4" name="q1_4" required class="px-3 py-1 rounded-xl border-2 border-emerald-300 bg-white font-bold text-emerald-700 focus:outline-none focus:border-emerald-600">
+              <option value="">(4) Choose...</option>
+              <option value="tidy">tidy</option>
+              <option value="clothes">clothes</option>
+              <option value="put">put</option>
+              <option value="chores">chores</option>
+              <option value="different">different</option>
+            </select>
+            out the trash. Mom cleaned up the kitchen and put away the dishes.
+          </p>
+        </div>
+      </section>
+
+      <!-- QUESTION 2: Read the following text and answer the questions -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-sky-500">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-9 h-9 rounded-xl bg-sky-500 text-white font-extrabold flex items-center justify-center shadow">2</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Read the following text and answer the questions.
+          </h2>
+        </div>
+
+        <div class="bg-sky-50 border-l-4 border-sky-500 p-5 rounded-2xl text-slate-700 leading-relaxed text-base md:text-lg mb-6">
+          "It is important to care for your indoor plants. You can buy indoor plants from supermarkets, florists, and garden centers. A garden center is a good place to buy plants because the assistants know how to look after the plants and they can give you useful advice. You should know what your plant is called so you can find out more about it. Some plants need a <u class="decoration-2 decoration-sky-600">warm</u>, sunny place with a lot of light, while others prefer a cool place that isn't sunny. Plants need fertilizer in spring and summer. Too much fertilizer can be bad for plants. Some plants need more water than others, and cleaning the leaves keeps them healthy."
+        </div>
+
+        <h3 class="font-bold text-sky-700 text-lg mb-4">A. Choose the correct answer from a, b, c or d.</h3>
+        <div class="space-y-6 mb-8">
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">1. The general idea of the text is about "Indoor ...................".</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="option-card"><input type="radio" id="q2_1_a" name="q2_1" value="a" class="sr-only" required><label for="q2_1_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. furniture</label></div>
+              <div class="option-card"><input type="radio" id="q2_1_b" name="q2_1" value="b" class="sr-only"><label for="q2_1_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. activities</label></div>
+              <div class="option-card"><input type="radio" id="q2_1_c" name="q2_1" value="c" class="sr-only"><label for="q2_1_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. games</label></div>
+              <div class="option-card"><input type="radio" id="q2_1_d" name="q2_1" value="d" class="sr-only"><label for="q2_1_d" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">d. plants</label></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">2. The underlined word "warm" is the opposite of "...................".</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="option-card"><input type="radio" id="q2_2_a" name="q2_2" value="a" class="sr-only" required><label for="q2_2_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. hot</label></div>
+              <div class="option-card"><input type="radio" id="q2_2_b" name="q2_2" value="b" class="sr-only"><label for="q2_2_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. quick</label></div>
+              <div class="option-card"><input type="radio" id="q2_2_c" name="q2_2" value="c" class="sr-only"><label for="q2_2_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. sunny</label></div>
+              <div class="option-card"><input type="radio" id="q2_2_d" name="q2_2" value="d" class="sr-only"><label for="q2_2_d" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">d. cold</label></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-sky-700 text-lg mb-4">B. Answer the following questions.</h3>
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <label for="q2_3" class="block font-bold text-slate-800 mb-2">3. Why is a garden center a good place to buy plants?</label>
+            <input type="text" id="q2_3" name="q2_3" required placeholder="Write your answer from the text..." class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none bg-white" />
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <label for="q2_4" class="block font-bold text-slate-800 mb-2">4. Where can we buy indoor plants?</label>
+            <input type="text" id="q2_4" name="q2_4" required placeholder="Write your answer from the text..." class="w-full p-3 rounded-xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none bg-white" />
+          </div>
+        </div>
+      </section>
+
+      <!-- QUESTION 3: Choose the correct answer from a, b, c or d -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-purple-500">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-9 h-9 rounded-xl bg-purple-600 text-white font-extrabold flex items-center justify-center shadow">3</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Choose the correct answer from a, b, c or d.
+          </h2>
+        </div>
+
+        <div class="space-y-6">
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">1. You will ................... sick if you eat a lot of chocolate.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="option-card"><input type="radio" id="q3_1_a" name="q3_1" value="a" class="sr-only" required><label for="q3_1_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. be</label></div>
+              <div class="option-card"><input type="radio" id="q3_1_b" name="q3_1" value="b" class="sr-only"><label for="q3_1_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. was</label></div>
+              <div class="option-card"><input type="radio" id="q3_1_c" name="q3_1" value="c" class="sr-only"><label for="q3_1_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. being</label></div>
+              <div class="option-card"><input type="radio" id="q3_1_d" name="q3_1" value="d" class="sr-only"><label for="q3_1_d" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">d. are</label></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">2. If Nadia ................... practice well, she won't win the match.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="option-card"><input type="radio" id="q3_2_a" name="q3_2" value="a" class="sr-only" required><label for="q3_2_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. don't</label></div>
+              <div class="option-card"><input type="radio" id="q3_2_b" name="q3_2" value="b" class="sr-only"><label for="q3_2_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. doesn't</label></div>
+              <div class="option-card"><input type="radio" id="q3_2_c" name="q3_2" value="c" class="sr-only"><label for="q3_2_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. isn't</label></div>
+              <div class="option-card"><input type="radio" id="q3_2_d" name="q3_2" value="d" class="sr-only"><label for="q3_2_d" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">d. wasn't</label></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">3. You have one hour to tidy ................... your bedroom.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="option-card"><input type="radio" id="q3_3_a" name="q3_3" value="a" class="sr-only" required><label for="q3_3_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. in</label></div>
+              <div class="option-card"><input type="radio" id="q3_3_b" name="q3_3" value="b" class="sr-only"><label for="q3_3_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. out</label></div>
+              <div class="option-card"><input type="radio" id="q3_3_c" name="q3_3" value="c" class="sr-only"><label for="q3_3_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. up</label></div>
+              <div class="option-card"><input type="radio" id="q3_3_d" name="q3_3" value="d" class="sr-only"><label for="q3_3_d" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">d. away</label></div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50">
+            <p class="font-bold text-slate-800 mb-3">4. If you touch that wire, you will ................... an electric shock.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="option-card"><input type="radio" id="q3_4_a" name="q3_4" value="a" class="sr-only" required><label for="q3_4_a" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">a. getting</label></div>
+              <div class="option-card"><input type="radio" id="q3_4_b" name="q3_4" value="b" class="sr-only"><label for="q3_4_b" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">b. get</label></div>
+              <div class="option-card"><input type="radio" id="q3_4_c" name="q3_4" value="c" class="sr-only"><label for="q3_4_c" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">c. gets</label></div>
+              <div class="option-card"><input type="radio" id="q3_4_d" name="q3_4" value="d" class="sr-only"><label for="q3_4_d" class="block cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white font-medium text-center transition">d. to get</label></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUESTION 4: Put the words in the correct order to make sentences -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-amber-500">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="w-9 h-9 rounded-xl bg-amber-500 text-white font-extrabold flex items-center justify-center shadow">4</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Put the words in the correct order to make sentences.
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+            <p class="font-bold text-slate-800 mb-2">1. friends – watching – <span class="underline decoration-amber-500 decoration-2">I</span> – with my – like – cartoons.</p>
+            <input type="text" id="q4_1" name="q4_1" required placeholder="Type the complete sentence..." class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none bg-white" />
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200">
+            <p class="font-bold text-slate-800 mb-2">2. favorite – appliance – your – <span class="underline decoration-amber-500 decoration-2">What</span> – kitchen – is ?</p>
+            <input type="text" id="q4_2" name="q4_2" required placeholder="Type the complete sentence..." class="w-full p-3 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none bg-white" />
+          </div>
+        </div>
+      </section>
+
+      <!-- QUESTION 5: Poetry - Complete with words in the box (Set 1) -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-indigo-500">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center shadow">5</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Poetry (1) — Complete with words in the box:
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 md:gap-3 bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 mb-6">
+          <span class="px-4 py-1.5 rounded-xl bg-white text-amber-800 font-bold shadow-sm border border-amber-200">rhymes</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-amber-800 font-bold shadow-sm border border-amber-200">wings</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-amber-800 font-bold shadow-sm border border-amber-200">pictures</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-amber-800 font-bold shadow-sm border border-amber-200">all</span>
+        </div>
+
+        <div class="space-y-4 text-base md:text-lg bg-slate-50 p-5 rounded-2xl">
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-indigo-600">1.</strong> "Small" rhymes with
+            <select id="q5_1" name="q5_1" required class="px-3 py-1 rounded-xl border-2 border-indigo-200 bg-white font-bold text-indigo-700 focus:outline-none focus:border-indigo-500">
+              <option value="">Choose...</option>
+              <option value="rhymes">rhymes</option>
+              <option value="wings">wings</option>
+              <option value="pictures">pictures</option>
+              <option value="all">all</option>
+            </select>
+            .
+          </p>
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-indigo-600">2.</strong> "Sings" rhymes with
+            <select id="q5_2" name="q5_2" required class="px-3 py-1 rounded-xl border-2 border-indigo-200 bg-white font-bold text-indigo-700 focus:outline-none focus:border-indigo-500">
+              <option value="">Choose...</option>
+              <option value="rhymes">rhymes</option>
+              <option value="wings">wings</option>
+              <option value="pictures">pictures</option>
+              <option value="all">all</option>
+            </select>
+            .
+          </p>
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-indigo-600">3.</strong> The last word of a line in a poem
+            <select id="q5_3" name="q5_3" required class="px-3 py-1 rounded-xl border-2 border-indigo-200 bg-white font-bold text-indigo-700 focus:outline-none focus:border-indigo-500">
+              <option value="">Choose...</option>
+              <option value="rhymes">rhymes</option>
+              <option value="wings">wings</option>
+              <option value="pictures">pictures</option>
+              <option value="all">all</option>
+            </select>
+            with the last word in another line.
+          </p>
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-indigo-600">4.</strong> Imagery in a poem creates
+            <select id="q5_4" name="q5_4" required class="px-3 py-1 rounded-xl border-2 border-indigo-200 bg-white font-bold text-indigo-700 focus:outline-none focus:border-indigo-500">
+              <option value="">Choose...</option>
+              <option value="rhymes">rhymes</option>
+              <option value="wings">wings</option>
+              <option value="pictures">pictures</option>
+              <option value="all">all</option>
+            </select>
+            in the reader's mind.
+          </p>
+        </div>
+      </section>
+
+      <!-- QUESTION 6: Poetry - Complete with words in the box (Set 2) -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-purple-500">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-9 h-9 rounded-xl bg-purple-600 text-white font-extrabold flex items-center justify-center shadow">6</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Poetry (2) — Complete with words in the box:
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 md:gap-3 bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 mb-6">
+          <span class="px-4 py-1.5 rounded-xl bg-white text-amber-800 font-bold shadow-sm border border-amber-200">living</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-amber-800 font-bold shadow-sm border border-amber-200">one</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-amber-800 font-bold shadow-sm border border-amber-200">sky</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-amber-800 font-bold shadow-sm border border-amber-200">ABCB</span>
+        </div>
+
+        <div class="space-y-4 text-base md:text-lg bg-slate-50 p-5 rounded-2xl">
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-purple-600">1.</strong> "By" rhymes with
+            <select id="q6_1" name="q6_1" required class="px-3 py-1 rounded-xl border-2 border-purple-200 bg-white font-bold text-purple-700 focus:outline-none focus:border-purple-500">
+              <option value="">Choose...</option>
+              <option value="living">living</option>
+              <option value="one">one</option>
+              <option value="sky">sky</option>
+              <option value="ABCB">ABCB</option>
+            </select>
+            .
+          </p>
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-purple-600">2.</strong> "Sun" rhymes with
+            <select id="q6_2" name="q6_2" required class="px-3 py-1 rounded-xl border-2 border-purple-200 bg-white font-bold text-purple-700 focus:outline-none focus:border-purple-500">
+              <option value="">Choose...</option>
+              <option value="living">living</option>
+              <option value="one">one</option>
+              <option value="sky">sky</option>
+              <option value="ABCB">ABCB</option>
+            </select>
+            .
+          </p>
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-purple-600">3.</strong> The word "creatures" means any
+            <select id="q6_3" name="q6_3" required class="px-3 py-1 rounded-xl border-2 border-purple-200 bg-white font-bold text-purple-700 focus:outline-none focus:border-purple-500">
+              <option value="">Choose...</option>
+              <option value="living">living</option>
+              <option value="one">one</option>
+              <option value="sky">sky</option>
+              <option value="ABCB">ABCB</option>
+            </select>
+            animal.
+          </p>
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-purple-600">4.</strong> "In All things bright and beautiful poem", rhyming scheme is
+            <select id="q6_4" name="q6_4" required class="px-3 py-1 rounded-xl border-2 border-purple-200 bg-white font-bold text-purple-700 focus:outline-none focus:border-purple-500">
+              <option value="">Choose...</option>
+              <option value="living">living</option>
+              <option value="one">one</option>
+              <option value="sky">sky</option>
+              <option value="ABCB">ABCB</option>
+            </select>
+            .
+          </p>
+        </div>
+      </section>
+
+      <!-- QUESTION 7: Poetry - Complete with words in the box (Set 3) -->
+      <section class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-t-4 border-pink-500">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="w-9 h-9 rounded-xl bg-pink-600 text-white font-extrabold flex items-center justify-center shadow">7</span>
+          <h2 class="text-lg md:text-xl font-bold text-slate-800">
+            Poetry (3) — Complete with words in the box:
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2 md:gap-3 bg-amber-50 border-2 border-dashed border-amber-300 rounded-2xl p-4 mb-6">
+          <span class="px-4 py-1.5 rounded-xl bg-white text-amber-800 font-bold shadow-sm border border-amber-200">mind</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-amber-800 font-bold shadow-sm border border-amber-200">imagery</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-amber-800 font-bold shadow-sm border border-amber-200">shining</span>
+          <span class="px-4 py-1.5 rounded-xl bg-white text-amber-800 font-bold shadow-sm border border-amber-200">Rhyme</span>
+        </div>
+
+        <div class="space-y-4 text-base md:text-lg bg-slate-50 p-5 rounded-2xl">
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-pink-600">1.</strong> "Glowing" means
+            <select id="q7_1" name="q7_1" required class="px-3 py-1 rounded-xl border-2 border-pink-200 bg-white font-bold text-pink-700 focus:outline-none focus:border-pink-500">
+              <option value="">Choose...</option>
+              <option value="mind">mind</option>
+              <option value="imagery">imagery</option>
+              <option value="shining">shining</option>
+              <option value="Rhyme">Rhyme</option>
+            </select>
+            like the sun.
+          </p>
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-pink-600">2.</strong>
+            <select id="q7_2" name="q7_2" required class="px-3 py-1 rounded-xl border-2 border-pink-200 bg-white font-bold text-pink-700 focus:outline-none focus:border-pink-500">
+              <option value="">Choose...</option>
+              <option value="mind">mind</option>
+              <option value="imagery">imagery</option>
+              <option value="shining">shining</option>
+              <option value="Rhyme">Rhyme</option>
+            </select>
+            means the last word of a line in poem rhymes with the last word in another line.
+          </p>
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-pink-600">3.</strong> There's
+            <select id="q7_3" name="q7_3" required class="px-3 py-1 rounded-xl border-2 border-pink-200 bg-white font-bold text-pink-700 focus:outline-none focus:border-pink-500">
+              <option value="">Choose...</option>
+              <option value="mind">mind</option>
+              <option value="imagery">imagery</option>
+              <option value="shining">shining</option>
+              <option value="Rhyme">Rhyme</option>
+            </select>
+            in "The little flower that opens".
+          </p>
+          <p class="flex flex-wrap items-center gap-2">
+            <strong class="text-pink-600">4.</strong> The poet uses words to help us imagine pictures in our
+            <select id="q7_4" name="q7_4" required class="px-3 py-1 rounded-xl border-2 border-pink-200 bg-white font-bold text-pink-700 focus:outline-none focus:border-pink-500">
+              <option value="">Choose...</option>
+              <option value="mind">mind</option>
+              <option value="imagery">imagery</option>
+              <option value="shining">shining</option>
+              <option value="Rhyme">Rhyme</option>
+            </select>
+            .
+          </p>
+        </div>
+      </section>
+
+      <!-- Submit Button -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+        <button type="submit" id="submitBtn" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-extrabold text-lg shadow-xl hover:opacity-95 transition transform hover:-translate-y-0.5 cursor-pointer">
+          Submit & Review Mistakes 🚀
+        </button>
+        <p class="text-sm text-slate-500 arabic-font">سيظهر لك تصحيح الأخطاء والإجابات النموذجية مباشرة هنا</p>
+      </div>
+    </form>
+
+    <!-- Independent Result & Mistake Review Section -->
+    <div id="resultBox" class="hidden rounded-3xl bg-white p-6 md:p-8 shadow-2xl border-4 border-emerald-400 space-y-6">
+      <div class="text-center space-y-2 border-b border-slate-100 pb-6">
+        <div id="resultEmoji" class="text-5xl">🏆</div>
+        <div id="resultStars" class="text-2xl tracking-widest"></div>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-800">Quiz Result & Mistake Review</h2>
+        <p id="studentSummaryName" class="text-slate-600 font-semibold"></p>
+        <p id="scoreText" class="text-3xl font-black text-indigo-600"></p>
+        <p id="resultMsg" class="text-slate-700 font-semibold"></p>
+        <p id="resultStats" class="text-sm text-slate-500 font-semibold"></p>
+      </div>
+
+      <div>
+        <h3 class="text-lg md:text-xl font-extrabold text-slate-800 mb-4 arabic-font">مراجعة الإجابات وتصحيح الأخطاء:</h3>
+        <div id="reviewList" class="space-y-3"></div>
+      </div>
+
+      <div class="pt-4 flex flex-wrap items-center justify-center gap-4">
+        <button 
+          type="button" 
+          id="retryBtn" 
+          class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold shadow-lg hover:opacity-95 transition cursor-pointer"
+        >
+          Try Quiz Again 🔄
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function normalizeText(str) {
+      return String(str || '').toLowerCase()
+        .replace(/[?.!,;:"'’‘`]/g, '').replace(/\s+/g, ' ').trim();
+    }
+    function getCheckedRadioValue(name) {
+      const c = document.querySelector('input[name="' + name + '"]:checked');
+      return c ? c.value : '';
+    }
+    const choiceLabels = {
+      q2_1: { a: 'a. furniture', b: 'b. activities', c: 'c. games', d: 'd. plants' },
+      q2_2: { a: 'a. hot', b: 'b. quick', c: 'c. sunny', d: 'd. cold' },
+      q3_1: { a: 'a. be', b: 'b. was', c: 'c. being', d: 'd. are' },
+      q3_2: { a: "a. don't", b: "b. doesn't", c: "c. isn't", d: "d. wasn't" },
+      q3_3: { a: 'a. in', b: 'b. out', c: 'c. up', d: 'd. away' },
+      q3_4: { a: 'a. getting', b: 'b. get', c: 'c. gets', d: 'd. to get' }
+    };
+
+    const quizForm = document.getElementById('quizForm');
+    const resultBox = document.getElementById('resultBox');
+    const reviewList = document.getElementById('reviewList');
+    const scoreText = document.getElementById('scoreText');
+    const studentSummaryName = document.getElementById('studentSummaryName');
+    const retryBtn = document.getElementById('retryBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    const TOTAL = 26;
+
+    const radioNames = ['q2_1','q2_2','q3_1','q3_2','q3_3','q3_4'];
+    const fieldIds = ['q1_1','q1_2','q1_3','q1_4','q2_3','q2_4','q4_1','q4_2',
+      'q5_1','q5_2','q5_3','q5_4','q6_1','q6_2','q6_3','q6_4','q7_1','q7_2','q7_3','q7_4'];
+    function updateProgress() {
+      let n = radioNames.filter(function(x){ return getCheckedRadioValue(x); }).length;
+      n += fieldIds.filter(function(x){ return document.getElementById(x).value.trim(); }).length;
+      progressBar.style.width = (n / TOTAL * 100) + '%';
+      progressText.textContent = n + ' / ' + TOTAL + ' answered';
+    }
+    quizForm.addEventListener('input', updateProgress);
+    quizForm.addEventListener('change', updateProgress);
+
+    quizForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const studentName = document.getElementById('studentNameInput').value.trim();
+      let score = 0;
+      const reviewItems = [];
+
+      function addCheck(label, userDisplay, isCorrect, correctDisplay) {
+        if (isCorrect) score += 1;
+        reviewItems.push({ label: label, userDisplay: userDisplay || '—',
+          isCorrect: Boolean(isCorrect), correctDisplay: correctDisplay });
+      }
+      function sel(id, label, ans) {
+        const v = document.getElementById(id).value;
+        addCheck(label, v, v === ans, ans);
+      }
+      function radio(name, label, ans) {
+        const v = getCheckedRadioValue(name);
+        addCheck(label, choiceLabels[name][v], v === ans, choiceLabels[name][ans]);
+      }
+      function keyword(id, label, words, shown) {
+        const raw = document.getElementById(id).value.trim();
+        const n = normalizeText(raw);
+        addCheck(label, raw, words.some(function(w){ return n.indexOf(w) !== -1; }), shown);
+      }
+      function order(id, label, shown, accepted) {
+        const raw = document.getElementById(id).value.trim();
+        addCheck(label, raw, accepted.map(normalizeText).indexOf(normalizeText(raw)) !== -1, shown);
+      }
+
+      // Q1 (4)
+      sel('q1_1', 'Q1.1 (gave us some .....)', 'chores');
+      sel('q1_2', 'Q1.2 (had to ..... up our bedrooms)', 'tidy');
+      sel('q1_3', 'Q1.3 (hang up my .....)', 'clothes');
+      sel('q1_4', 'Q1.4 (Dad ..... out the trash)', 'put');
+      // Q2 (4)
+      radio('q2_1', 'Q2A.1 (General idea - Indoor .....)', 'd');
+      radio('q2_2', 'Q2A.2 (Opposite of "warm")', 'd');
+      keyword('q2_3', 'Q2B.3 (Why is a garden center good?)', ['assistant', 'advice', 'look after'],
+        'Because the assistants know how to look after the plants and can give useful advice.');
+      keyword('q2_4', 'Q2B.4 (Where can we buy indoor plants?)', ['supermarket', 'florist', 'garden center'],
+        'From supermarkets, florists, and garden centers.');
+      // Q3 (4)
+      radio('q3_1', 'Q3.1 (You will ..... sick)', 'a');
+      radio('q3_2', 'Q3.2 (If Nadia ..... practice well)', 'b');
+      radio('q3_3', 'Q3.3 (tidy ..... your bedroom)', 'c');
+      radio('q3_4', 'Q3.4 (you will ..... an electric shock)', 'b');
+      // Q4 (2)
+      order('q4_1', 'Q4.1 (I like watching cartoons...)', 'I like watching cartoons with my friends.',
+        ['I like watching cartoons with my friends']);
+      order('q4_2', 'Q4.2 (What is your favorite...)', 'What is your favorite kitchen appliance?',
+        ['What is your favorite kitchen appliance', 'What is your favourite kitchen appliance']);
+      // Q5 (4)
+      sel('q5_1', 'Q5.1 ("Small" rhymes with .....)', 'all');
+      sel('q5_2', 'Q5.2 ("Sings" rhymes with .....)', 'wings');
+      sel('q5_3', 'Q5.3 (last word ..... with last word)', 'rhymes');
+      sel('q5_4', 'Q5.4 (Imagery creates .....)', 'pictures');
+      // Q6 (4)
+      sel('q6_1', 'Q6.1 ("By" rhymes with .....)', 'sky');
+      sel('q6_2', 'Q6.2 ("Sun" rhymes with .....)', 'one');
+      sel('q6_3', 'Q6.3 (any ..... animal)', 'living');
+      sel('q6_4', 'Q6.4 (rhyming scheme is .....)', 'ABCB');
+      // Q7 (4)
+      sel('q7_1', 'Q7.1 ("Glowing" means .....)', 'shining');
+      sel('q7_2', 'Q7.2 (..... means last word rhymes)', 'Rhyme');
+      sel('q7_3', "Q7.3 (There's ..... in The little flower)", 'imagery');
+      sel('q7_4', 'Q7.4 (imagine pictures in our .....)', 'mind');
+
+      const pct = Math.round(score / TOTAL * 100);
+      let emoji = '💪', msg = 'Keep practicing — look at your mistakes below and try again!';
+      if (pct >= 90) { emoji = '🏆'; msg = 'Excellent work! Outstanding!'; }
+      else if (pct >= 75) { emoji = '🌟'; msg = 'Very good! Just a few mistakes to review.'; }
+      else if (pct >= 50) { emoji = '👍'; msg = 'Good effort! Check the mistakes and try again.'; }
+      const stars = Math.round(score / TOTAL * 5);
+      document.getElementById('resultEmoji').textContent = emoji;
+      document.getElementById('resultStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(5 - stars);
+      document.getElementById('resultMsg').textContent = msg;
+      const wrong = reviewItems.filter(function(x){ return !x.isCorrect; }).length;
+      document.getElementById('resultStats').textContent = '✓ ' + score + ' correct   ✗ ' + wrong + ' mistakes';
+
+      reviewList.innerHTML = '';
+      reviewItems.forEach(function(item) {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl border-2 ' + (item.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/80 border-rose-200');
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-2 mb-1';
+        const t = document.createElement('span'); t.className = 'font-bold text-slate-800'; t.textContent = item.label;
+        const badge = document.createElement('span');
+        badge.className = 'px-3 py-0.5 rounded-full text-xs font-extrabold text-white ' + (item.isCorrect ? 'bg-emerald-600' : 'bg-rose-600');
+        badge.textContent = item.isCorrect ? 'Correct ✓' : 'Mistake ✗';
+        top.appendChild(t); top.appendChild(badge); card.appendChild(top);
+        function line(label, txt, cls) {
+          const p = document.createElement('p'); p.className = cls;
+          const s = document.createElement('strong'); s.textContent = label + ' ';
+          p.appendChild(s); p.appendChild(document.createTextNode(txt)); card.appendChild(p);
+        }
+        line('Your answer:', item.userDisplay, 'text-sm text-slate-700');
+        if (!item.isCorrect) line('Correct answer:', item.correctDisplay, 'text-sm text-emerald-700 font-semibold mt-1');
+        reviewList.appendChild(card);
+      });
+
+      studentSummaryName.textContent = studentName ? 'Student: ' + studentName : '';
+      scoreText.textContent = score + ' / ' + TOTAL + ' (' + pct + '%)';
+      quizForm.classList.add('hidden');
+      resultBox.classList.remove('hidden');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    retryBtn.addEventListener('click', function() {
+      quizForm.reset();
+      updateProgress();
+      resultBox.classList.add('hidden');
+      quizForm.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
